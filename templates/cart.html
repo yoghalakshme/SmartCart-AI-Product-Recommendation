@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SmartCart - My Cart</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5fb;
+            margin: 0;
+            padding: 30px 5%;
+        }
+
+        h1 {
+            color: #1769c2;
+        }
+
+        .cart-card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            color: #1769c2;
+            font-weight: bold;
+        }
+
+        .total {
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 25px;
+        }
+
+        button {
+            background: #1769c2;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        a {
+            color: #1769c2;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🛒 My Shopping Cart</h1>
+
+    <a href="{{ url_for('home') }}">← Continue Shopping</a>
+
+    <hr>
+
+    {% if cart_products %}
+
+        {% for product in cart_products %}
+
+            <div class="cart-card">
+
+                <div>
+                    <h3>{{ product.name }}</h3>
+                    <p>{{ product.category }}</p>
+                </div>
+
+                <p class="price">
+                    ₹{{ product.price }}
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+        <div class="total">
+            Total Amount: ₹{{ total }}
+        </div>
+
+        <form action="{{ url_for('purchase') }}" method="POST">
+            <button type="submit">Purchase Now</button>
+        </form>
+
+    {% else %}
+
+        <h3>Your cart is empty!</h3>
+        <p>Add some products to your cart.</p>
+
+    {% endif %}
+
+</body>
+</html>

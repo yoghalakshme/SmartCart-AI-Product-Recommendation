@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartCart - Purchase History</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5fb;
+            margin: 0;
+            padding: 30px 5%;
+        }
+
+        h1 {
+            color: #1769c2;
+        }
+
+        .purchase-card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            color: #1769c2;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        a {
+            color: #1769c2;
+            text-decoration: none;
+        }
+
+        .empty {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>📦 Purchase History</h1>
+
+    <a href="{{ url_for('home') }}">← Back to Home</a>
+
+    <hr>
+
+    {% if records %}
+
+        {% for product in records %}
+
+            <div class="purchase-card">
+
+                <div>
+                    <h3>{{ product.name }}</h3>
+                    <p>Category: {{ product.category }}</p>
+                    <p>Purchase Date: {{ product.purchase_date }}</p>
+                </div>
+
+                <p class="price">
+                    ₹{{ product.price }}
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h3>No purchase history found!</h3>
+            <p>Your purchased products will appear here.</p>
+        </div>
+
+    {% endif %}
+
+</body>
+</html>
